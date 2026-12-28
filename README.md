@@ -80,19 +80,7 @@ Eight relational tables covering accounts, workspaces, RBAC, monitors, check his
 
 ![Observer X MySQL Workbench ERD](docs/images/erd.png)
 
-### Main Dashboard
-
-KPI cards, 24-hour latency chart, monitor table, and recent alerts for the active workspace.
-
-![Observer X Dashboard mockup](docs/images/dashboard.png)
-
-### Public Status Page
-
-Unauthenticated `/status/{slug}` view with overall health, 30-day service bars, and recent incident history.
-
-![Observer X Public Status Page mockup](docs/images/status-page.png)
-
-> The “Subscribe to Updates” widget, scheduled-maintenance entries, and Degraded / high-latency items on the status-page mockup are future work and sit outside the current scope.
+UI implementation is scheduled for Weeks 2–4; conceptual Dashboard and Public Status Page mockups are in the SRS.
 
 ---
 
