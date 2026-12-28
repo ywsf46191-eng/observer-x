@@ -33,7 +33,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- users — application accounts
 -- -----------------------------------------------------------------------------
 CREATE TABLE users (
-  id BIGINT NOT NULL AUTO_INCREMENT,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   name VARCHAR(100) NOT NULL,
   email VARCHAR(255) NOT NULL,
   email_verified_at TIMESTAMP NULL DEFAULT NULL,
@@ -47,10 +47,11 @@ CREATE TABLE users (
 
 -- -----------------------------------------------------------------------------
 -- workspaces — isolated tenant containers with a public status-page slug
+-- Owner is identified by owner_id. Deleting a user cannot wipe the workspace.
 -- -----------------------------------------------------------------------------
 CREATE TABLE workspaces (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  owner_id BIGINT NOT NULL,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  owner_id BIGINT UNSIGNED NOT NULL,
   name VARCHAR(100) NOT NULL,
   slug VARCHAR(100) NOT NULL,
   is_public TINYINT(1) NOT NULL DEFAULT 1,
@@ -61,7 +62,7 @@ CREATE TABLE workspaces (
   KEY fk_workspaces_users_idx (owner_id),
   CONSTRAINT fk_workspaces_users
     FOREIGN KEY (owner_id) REFERENCES users (id)
-    ON DELETE CASCADE
+    ON DELETE RESTRICT
     ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -69,10 +70,10 @@ CREATE TABLE workspaces (
 -- workspace_user — RBAC pivot (Admin / Member). Owner lives on workspaces.owner_id
 -- -----------------------------------------------------------------------------
 CREATE TABLE workspace_user (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  workspace_id BIGINT NOT NULL,
-  user_id BIGINT NOT NULL,
-  role ENUM('admin', 'member') NOT NULL,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  workspace_id BIGINT UNSIGNED NOT NULL,
+  user_id BIGINT UNSIGNED NOT NULL,
+  role ENUM('admin', 'member') NOT NULL DEFAULT 'member',
   created_at TIMESTAMP NULL DEFAULT NULL,
   updated_at TIMESTAMP NULL DEFAULT NULL,
   PRIMARY KEY (id),
@@ -93,8 +94,8 @@ CREATE TABLE workspace_user (
 -- monitors — HTTP/HTTPS targets checked by the Scheduler and Queue Workers
 -- -----------------------------------------------------------------------------
 CREATE TABLE monitors (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  workspace_id BIGINT NOT NULL,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  workspace_id BIGINT UNSIGNED NOT NULL,
   name VARCHAR(100) NOT NULL,
   url VARCHAR(500) NOT NULL,
   interval_sec INT NOT NULL DEFAULT 60,
@@ -118,8 +119,8 @@ CREATE TABLE monitors (
 -- Composite index supports 24h / 7d / 30d queries (NFR-03)
 -- -----------------------------------------------------------------------------
 CREATE TABLE check_logs (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  monitor_id BIGINT NOT NULL,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  monitor_id BIGINT UNSIGNED NOT NULL,
   status_code SMALLINT NULL DEFAULT NULL,
   response_time_ms INT NULL DEFAULT NULL,
   is_up TINYINT(1) NOT NULL,
@@ -138,8 +139,8 @@ CREATE TABLE check_logs (
 -- incidents — automatic outage records opened on Up → Down and closed on recovery
 -- -----------------------------------------------------------------------------
 CREATE TABLE incidents (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  monitor_id BIGINT NOT NULL,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  monitor_id BIGINT UNSIGNED NOT NULL,
   started_at DATETIME NOT NULL,
   resolved_at DATETIME NULL DEFAULT NULL,
   duration_sec INT NULL DEFAULT NULL,
@@ -158,11 +159,11 @@ CREATE TABLE incidents (
 -- alert_channels — Telegram / Email / Webhook destinations with cooldown
 -- -----------------------------------------------------------------------------
 CREATE TABLE alert_channels (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  workspace_id BIGINT NOT NULL,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  workspace_id BIGINT UNSIGNED NOT NULL,
   type ENUM('telegram', 'email', 'webhook') NOT NULL,
   target TEXT NOT NULL,
-  cooldown_min INT NOT NULL DEFAULT 15,
+  cooldown_min INT NOT NULL DEFAULT 10,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP NULL DEFAULT NULL,
   updated_at TIMESTAMP NULL DEFAULT NULL,
@@ -176,16 +177,16 @@ CREATE TABLE alert_channels (
 
 -- -----------------------------------------------------------------------------
 -- alerts — delivery history for down, recovery, SSL, and test notifications
--- monitor_id and incident_id are nullable (test alerts have no incident)
+-- monitor_id and incident_id stay nullable to match the ERD (test alerts)
 -- -----------------------------------------------------------------------------
 CREATE TABLE alerts (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  alert_channel_id BIGINT NOT NULL,
-  monitor_id BIGINT NULL DEFAULT NULL,
-  incident_id BIGINT NULL DEFAULT NULL,
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  alert_channel_id BIGINT UNSIGNED NOT NULL,
+  monitor_id BIGINT UNSIGNED NULL DEFAULT NULL,
+  incident_id BIGINT UNSIGNED NULL DEFAULT NULL,
   type ENUM('down', 'recovery', 'ssl', 'test') NOT NULL,
   status ENUM('sent', 'failed') NOT NULL,
-  message VARCHAR(255) NOT NULL,
+  message VARCHAR(255) NULL DEFAULT NULL,
   sent_at DATETIME NOT NULL,
   PRIMARY KEY (id),
   KEY fk_alerts_alert_channels1_idx (alert_channel_id),
@@ -197,10 +198,10 @@ CREATE TABLE alerts (
     ON UPDATE CASCADE,
   CONSTRAINT fk_alerts_monitors1
     FOREIGN KEY (monitor_id) REFERENCES monitors (id)
-    ON DELETE SET NULL
+    ON DELETE CASCADE
     ON UPDATE CASCADE,
   CONSTRAINT fk_alerts_incidents1
     FOREIGN KEY (incident_id) REFERENCES incidents (id)
-    ON DELETE SET NULL
+    ON DELETE CASCADE
     ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

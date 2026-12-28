@@ -91,16 +91,17 @@ The approved ERD defines **8 tables**. Import [`database/schema.sql`](database/s
 | Table | Purpose | Key columns |
 | --- | --- | --- |
 | `users` | User accounts | `id` (PK), `name`, `email` (unique), `email_verified_at`, `password`, `remember_token`, timestamps |
-| `workspaces` | Isolated teams and status-page slugs | `id` (PK), `owner_id` (FK → `users`), `name`, `slug` (unique), `is_public`, timestamps |
-| `workspace_user` | RBAC pivot | `id` (PK), `workspace_id` (FK), `user_id` (FK), `role` (`admin` \| `member`), timestamps; unique (`workspace_id`, `user_id`) |
+| `workspaces` | Isolated teams and status-page slugs | `id` (PK), `owner_id` (FK → `users`; identifies the workspace Owner), `name`, `slug` (unique), `is_public`, timestamps |
+| `workspace_user` | RBAC pivot | `id` (PK), `workspace_id` (FK), `user_id` (FK), `role` (`admin` \| `member`, default `member`), timestamps; unique (`workspace_id`, `user_id`) |
 | `monitors` | Monitored HTTP/HTTPS targets | `id` (PK), `workspace_id` (FK), `name`, `url`, `interval_sec`, `keyword`, `status` (`pending` \| `up` \| `down`), `is_active`, `ssl_expires_at`, `last_checked_at`, timestamps |
 | `check_logs` | Check history | `id` (PK), `monitor_id` (FK), `status_code`, `response_time_ms`, `is_up`, `error_message`, `checked_at`; index (`monitor_id`, `checked_at`) |
 | `incidents` | Outage records | `id` (PK), `monitor_id` (FK), `started_at`, `resolved_at`, `duration_sec`, `cause`, timestamps |
 | `alert_channels` | Alert destinations | `id` (PK), `workspace_id` (FK), `type` (`telegram` \| `email` \| `webhook`), `target`, `cooldown_min`, `is_active`, timestamps |
-| `alerts` | Sent alert history | `id` (PK), `alert_channel_id` (FK), `monitor_id` (FK, nullable), `incident_id` (FK, nullable), `type` (`down` \| `recovery` \| `ssl` \| `test`), `status` (`sent` \| `failed`), `message`, `sent_at` |
+| `alerts` | Sent alert history | `id` (PK), `alert_channel_id` (FK), `monitor_id` (FK, nullable), `incident_id` (FK, nullable), `type` (`down` \| `recovery` \| `ssl` \| `test`), `status` (`sent` \| `failed`), `message` (nullable), `sent_at` |
 
 **Relationships**
 
+- The workspace Owner is identified by `workspaces.owner_id`. `workspace_user.role` stores only `admin` or `member` (default `member`).
 - `users` 1:N `workspaces` through `owner_id`; `users` M:N `workspaces` through `workspace_user`
 - `workspaces` 1:N `monitors` and 1:N `alert_channels`
 - `monitors` 1:N `check_logs`, 1:N `incidents`, and 1:N `alerts`
