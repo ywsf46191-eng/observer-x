@@ -126,6 +126,28 @@ mysql -u root -p < database/schema.sql
 
 ---
 
+## Local Setup
+
+The `develop` branch contains a clean Laravel 12 scaffold. Custom Observer X migrations are left for the database owner to write against [`database/schema.sql`](database/schema.sql) and the approved ERD.
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install && npm run dev
+```
+
+Create the MySQL database first if it does not already exist:
+
+```bash
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS observer_x CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+Then start the app with `php artisan serve`. Queue workers can be started with `php artisan queue:work`.
+
+---
+
 ## 6-Week Roadmap
 
 Phase 1 (Weeks 1–4) delivers the core MVP. Phase 2 (Weeks 5–6) covers enhancements, defense preparation, and handover.
