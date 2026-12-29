@@ -46,4 +46,46 @@ class Monitor extends Model
     {
         return $this->hasMany(Alert::class);
     }
+
+
+    public function uptimePercentage($days = 30)
+    {
+        $from = now()->subDays($days);
+
+        $total = $this->checkLogs()->where('checked_at', '>=', $from)->count();
+
+        if ($total == 0) {
+            return null;
+        }
+
+        $up = $this->checkLogs()
+            ->where('checked_at', '>=', $from)
+            ->where('is_up', true)
+            ->count();
+
+        return round($up / $total * 100, 2);
+    }
+
+    public function averageResponseTime($days = 30)
+    {
+        $average = $this->checkLogs()
+            ->where('checked_at', '>=', now()->subDays($days))
+            ->avg('response_time_ms');
+
+        if ($average === null) {
+            return null;
+        }
+
+        return round($average);
+    }
+
+    public function dailyUptime($days = 30)
+    {
+        return $this->checkLogs()
+            ->where('checked_at', '>=', now()->subDays($days - 1)->startOfDay())
+            ->selectRaw('DATE(checked_at) AS date, ROUND(SUM(is_up) / COUNT(*) * 100, 2) AS uptime')
+            ->groupBy('date')
+            ->orderBy('date')
+            ->get();
+    }
 }
