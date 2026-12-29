@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Workspace;
 use App\Models\AlertChannel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,11 @@ class AlertChannelFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'workspace_id' => Workspace::factory(),
+            'type' => 'email',
+            'target' => fake()->safeEmail(),
+            'cooldown_min' => 10,
+            'is_active' => true,
         ];
     }
 }

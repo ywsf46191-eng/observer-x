@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\AlertChannel;
 use App\Models\Alert;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,11 @@ class AlertFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'alert_channel_id' => AlertChannel::factory(),
+            'type' => 'test',
+            'status' => 'sent',
+            'message' => 'Test notification',
+            'sent_at' => now(),
         ];
     }
 }

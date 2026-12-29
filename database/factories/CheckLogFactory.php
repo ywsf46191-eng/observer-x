@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Monitor;
 use App\Models\CheckLog;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,11 @@ class CheckLogFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'monitor_id' => Monitor::factory(),
+            'status_code' => 200,
+            'response_time_ms' => fake()->numberBetween(80, 600),
+            'is_up' => true,
+            'checked_at' => now(),
         ];
     }
 }

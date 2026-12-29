@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Monitor;
 use App\Models\Incident;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,11 @@ class IncidentFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'monitor_id' => Monitor::factory(),
+            'started_at' => now()->subHours(2),
+            'resolved_at' => now()->subHour(),
+            'duration_sec' => 3600,
+            'cause' => 'Connection timed out',
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Workspace;
 use App\Models\Monitor;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,12 @@ class MonitorFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'workspace_id' => Workspace::factory(),
+            'name' => fake()->company(),
+            'url' => fake()->url(),
+            'interval_sec' => 60,
+            'status' => 'pending',
+            'is_active' => true,
         ];
     }
 }
