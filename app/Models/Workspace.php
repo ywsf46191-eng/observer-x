@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\WorkspaceFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Workspace extends Model
 {
-    /** @use HasFactory<\Database\Factories\WorkspaceFactory> */
+    /** @use HasFactory<WorkspaceFactory> */
     use HasFactory;
-        protected $fillable = ['owner_id', 'name', 'slug', 'is_public'];
+
+    protected $fillable = ['owner_id', 'name', 'slug', 'is_public'];
 
     protected $casts = [
         'is_public' => 'boolean',

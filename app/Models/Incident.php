@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\IncidentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Incident extends Model
 {
-    /** @use HasFactory<\Database\Factories\IncidentFactory> */
+    /** @use HasFactory<IncidentFactory> */
     use HasFactory;
-        protected $fillable = [
+
+    protected $fillable = [
         'monitor_id',
         'started_at',
         'resolved_at',

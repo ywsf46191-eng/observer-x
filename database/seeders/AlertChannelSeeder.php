@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\AlertChannel;
+use App\Models\Workspace;
 use Illuminate\Database\Seeder;
-
-use App\Models\{AlertChannel, Workspace};
 
 class AlertChannelSeeder extends Seeder
 {

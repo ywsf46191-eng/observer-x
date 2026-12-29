@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\MonitorFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Monitor extends Model
 {
-    /** @use HasFactory<\Database\Factories\MonitorFactory> */
+    /** @use HasFactory<MonitorFactory> */
     use HasFactory;
-        protected $fillable = [
+
+    protected $fillable = [
         'workspace_id',
         'name',
         'url',
@@ -46,7 +48,6 @@ class Monitor extends Model
     {
         return $this->hasMany(Alert::class);
     }
-
 
     public function uptimePercentage($days = 30)
     {

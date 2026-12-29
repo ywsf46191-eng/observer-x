@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Monitor;
 use App\Models\CheckLog;
+use App\Models\Monitor;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\CheckLog;
 use App\Models\Monitor;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class CheckLogSeeder extends Seeder
@@ -14,10 +13,10 @@ class CheckLogSeeder extends Seeder
      */
     public function run(): void
     {
-            $outages = [
-                    'Main Website' => [200, 199],
-                    'API Server' => [500, 499, 498],
-                    'Online Store' => [2, 1, 0],
+        $outages = [
+            'Main Website' => [200, 199],
+            'API Server' => [500, 499, 498],
+            'Online Store' => [2, 1, 0],
         ];
 
         foreach ($outages as $name => $downHours) {

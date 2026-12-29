@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\AlertChannelFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AlertChannel extends Model
 {
-    /** @use HasFactory<\Database\Factories\AlertChannelFactory> */
+    /** @use HasFactory<AlertChannelFactory> */
     use HasFactory;
-        protected $fillable = [
+
+    protected $fillable = [
         'workspace_id',
         'type',
         'target',

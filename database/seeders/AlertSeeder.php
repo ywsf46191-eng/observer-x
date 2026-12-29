@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Alert;
 use App\Models\AlertChannel;
 use App\Models\Monitor;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class AlertSeeder extends Seeder

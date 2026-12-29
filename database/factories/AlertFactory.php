@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\AlertChannel;
 use App\Models\Alert;
+use App\Models\AlertChannel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

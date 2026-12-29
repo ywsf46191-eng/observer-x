@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Incident;
 use App\Models\Monitor;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class IncidentSeeder extends Seeder

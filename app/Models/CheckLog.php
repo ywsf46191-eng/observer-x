@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\CheckLogFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CheckLog extends Model
 {
-    /** @use HasFactory<\Database\Factories\CheckLogFactory> */
+    /** @use HasFactory<CheckLogFactory> */
     use HasFactory;
-        public $timestamps = false;
+
+    public $timestamps = false;
 
     protected $fillable = [
         'monitor_id',

@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\AlertFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Alert extends Model
 {
-    /** @use HasFactory<\Database\Factories\AlertFactory> */
+    /** @use HasFactory<AlertFactory> */
     use HasFactory;
-        public $timestamps = false;
+
+    public $timestamps = false;
 
     protected $fillable = [
         'alert_channel_id',

@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Workspace;
 use App\Models\Monitor;
+use App\Models\Workspace;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
