@@ -50,7 +50,7 @@ Minimum check interval is 60 seconds. HTTP probes use a 10-second default timeou
 
 | Layer | Technology |
 | --- | --- |
-| Language / Runtime | PHP 8.2+ |
+| Language / Runtime | PHP 8.3+ |
 | Framework | Laravel 11 / 12 |
 | Database | MySQL 8.0+ (InnoDB, UTF8MB4) |
 | UI | Blade, Tailwind CSS, Chart.js |
