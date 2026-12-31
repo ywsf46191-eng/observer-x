@@ -101,7 +101,7 @@ The approved ERD defines **8 tables**. Import [`database/schema.sql`](database/s
 
 **Relationships**
 
-- The workspace Owner is identified by `workspaces.owner_id`. `user_workspace.role` stores only `admin` or `member` (default `member`).
+- The workspace Owner is identified by `workspaces.owner_id`. `user_workspace.role` stores only `admin` or `member` (default `member`). The owner is not stored in `user_workspace`; backend authorization must check `owner_id` as well as the pivot role.
 - `users` 1:N `workspaces` through `owner_id`; `users` M:N `workspaces` through `user_workspace`
 - `workspaces` 1:N `monitors` and 1:N `alert_channels`
 - `monitors` 1:N `check_logs`, 1:N `incidents`, and 1:N `alerts`
