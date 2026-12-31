@@ -23,7 +23,7 @@ DROP TABLE IF EXISTS incidents;
 DROP TABLE IF EXISTS check_logs;
 DROP TABLE IF EXISTS alert_channels;
 DROP TABLE IF EXISTS monitors;
-DROP TABLE IF EXISTS workspace_user;
+DROP TABLE IF EXISTS user_workspace;
 DROP TABLE IF EXISTS workspaces;
 DROP TABLE IF EXISTS users;
 
@@ -67,9 +67,9 @@ CREATE TABLE workspaces (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------------------------------
--- workspace_user — RBAC pivot (Admin / Member). Owner lives on workspaces.owner_id
+-- user_workspace — RBAC pivot (Admin / Member). Owner lives on workspaces.owner_id
 -- -----------------------------------------------------------------------------
-CREATE TABLE workspace_user (
+CREATE TABLE user_workspace (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   workspace_id BIGINT UNSIGNED NOT NULL,
   user_id BIGINT UNSIGNED NOT NULL,
@@ -77,14 +77,14 @@ CREATE TABLE workspace_user (
   created_at TIMESTAMP NULL DEFAULT NULL,
   updated_at TIMESTAMP NULL DEFAULT NULL,
   PRIMARY KEY (id),
-  UNIQUE KEY workspace_user_unique (workspace_id, user_id),
-  KEY fk_workspace_user_workspaces1_idx (workspace_id),
-  KEY fk_workspace_user_users1_idx (user_id),
-  CONSTRAINT fk_workspace_user_workspaces1
+  UNIQUE KEY user_workspace_unique (workspace_id, user_id),
+  KEY fk_user_workspace_workspaces1_idx (workspace_id),
+  KEY fk_user_workspace_users1_idx (user_id),
+  CONSTRAINT fk_user_workspace_workspaces1
     FOREIGN KEY (workspace_id) REFERENCES workspaces (id)
     ON DELETE CASCADE
     ON UPDATE CASCADE,
-  CONSTRAINT fk_workspace_user_users1
+  CONSTRAINT fk_user_workspace_users1
     FOREIGN KEY (user_id) REFERENCES users (id)
     ON DELETE CASCADE
     ON UPDATE CASCADE

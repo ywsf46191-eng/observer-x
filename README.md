@@ -50,7 +50,7 @@ Minimum check interval is 60 seconds. HTTP probes use a 10-second default timeou
 
 | Layer | Technology |
 | --- | --- |
-| Language / Runtime | PHP 8.2+ |
+| Language / Runtime | PHP 8.3+ |
 | Framework | Laravel 11 / 12 |
 | Database | MySQL 8.0+ (InnoDB, UTF8MB4) |
 | UI | Blade, Tailwind CSS, Chart.js |
@@ -92,7 +92,7 @@ The approved ERD defines **8 tables**. Import [`database/schema.sql`](database/s
 | --- | --- | --- |
 | `users` | User accounts | `id` (PK), `name`, `email` (unique), `email_verified_at`, `password`, `remember_token`, timestamps |
 | `workspaces` | Isolated teams and status-page slugs | `id` (PK), `owner_id` (FK → `users`; identifies the workspace Owner), `name`, `slug` (unique), `is_public`, timestamps |
-| `workspace_user` | RBAC pivot | `id` (PK), `workspace_id` (FK), `user_id` (FK), `role` (`admin` \| `member`, default `member`), timestamps; unique (`workspace_id`, `user_id`) |
+| `user_workspace` | RBAC pivot | `id` (PK), `workspace_id` (FK), `user_id` (FK), `role` (`admin` \| `member`, default `member`), timestamps; unique (`workspace_id`, `user_id`) |
 | `monitors` | Monitored HTTP/HTTPS targets | `id` (PK), `workspace_id` (FK), `name`, `url`, `interval_sec`, `keyword`, `status` (`pending` \| `up` \| `down`), `is_active`, `ssl_expires_at`, `last_checked_at`, timestamps |
 | `check_logs` | Check history | `id` (PK), `monitor_id` (FK), `status_code`, `response_time_ms`, `is_up`, `error_message`, `checked_at`; index (`monitor_id`, `checked_at`) |
 | `incidents` | Outage records | `id` (PK), `monitor_id` (FK), `started_at`, `resolved_at`, `duration_sec`, `cause`, timestamps |
@@ -101,8 +101,8 @@ The approved ERD defines **8 tables**. Import [`database/schema.sql`](database/s
 
 **Relationships**
 
-- The workspace Owner is identified by `workspaces.owner_id`. `workspace_user.role` stores only `admin` or `member` (default `member`).
-- `users` 1:N `workspaces` through `owner_id`; `users` M:N `workspaces` through `workspace_user`
+- The workspace Owner is identified by `workspaces.owner_id`. `user_workspace.role` stores only `admin` or `member` (default `member`). The owner is not stored in `user_workspace`; backend authorization must check `owner_id` as well as the pivot role.
+- `users` 1:N `workspaces` through `owner_id`; `users` M:N `workspaces` through `user_workspace`
 - `workspaces` 1:N `monitors` and 1:N `alert_channels`
 - `monitors` 1:N `check_logs`, 1:N `incidents`, and 1:N `alerts`
 - `alert_channels` 1:N `alerts`; `incidents` 1:N `alerts`
@@ -117,13 +117,13 @@ mysql -u root -p < database/schema.sql
 
 ## Local Setup
 
-The `develop` branch contains a clean Laravel 12 scaffold. Custom Observer X migrations are left for the database owner to write against [`database/schema.sql`](database/schema.sql) and the approved ERD.
+The `develop` branch contains the Laravel 12 project with the Observer X migrations, models, factories, and seeders.
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
+php artisan migrate --seed
 npm install && npm run dev
 ```
 
