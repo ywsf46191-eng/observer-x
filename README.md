@@ -137,6 +137,19 @@ Then start the app with `php artisan serve`. Queue workers can be started with `
 
 ---
 
+## Frontend
+
+The frontend scaffold is intentionally unstyled. Layouts live in `resources/views/layouts/`, components belong in `resources/views/components/`, and each SRS screen has a placeholder view. Named GET routes are listed in [`docs/FRONTEND.md`](docs/FRONTEND.md).
+
+```bash
+npm install
+npm run dev
+```
+
+Chart.js is imported in `resources/js/app.js` for the response-time chart and 30-day uptime bars. The public status page must not include Subscribe to Updates, a Stay Informed panel, or scheduled maintenance.
+
+---
+
 ## 6-Week Roadmap
 
 Phase 1 (Weeks 1–4) delivers the core MVP. Phase 2 (Weeks 5–6) covers enhancements, defense preparation, and handover.
