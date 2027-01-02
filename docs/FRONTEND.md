@@ -1,6 +1,6 @@
 # Frontend setup
 
-This document is for the Observer X frontend designer. The current branch only prepares the Laravel view structure. Pages are unstyled placeholders.
+This document is for the Observer X frontend designer. Abdulkarim's TailAdmin-based design has been moved into the Laravel view tree. Auth, workspace, and public status screens are still placeholders.
 
 ## Where files live
 
@@ -20,7 +20,9 @@ This document is for the Observer X frontend designer. The current branch only p
 | CSS entry | `resources/css/app.css` |
 | JS entry (Chart.js is imported here) | `resources/js/app.js` |
 
-Tailwind CSS v4 is already enabled through Vite. Chart.js is installed and exposed as `window.Chart`.
+Tailwind CSS v4 is already enabled through Vite. Chart.js and Alpine.js are installed. `resources/js/app.js` starts Alpine and exposes `window.Chart`.
+
+Designed screens currently use local demo data in `resources/views/**/demo-*.php`. The backend developer should replace that with real view data.
 
 ## Run the frontend
 

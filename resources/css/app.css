@@ -9,3 +9,26 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@theme {
+    --color-brand-500: #4F46E5;
+    --color-brand-600: #4338CA;
+    --color-sidebar: #09081A;
+    --color-background: #F5F4FA;
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-danger: #F43F5E;
+}
+
+/* Base styles */
+@layer base {
+    body {
+        background-color: #F5F4FA;
+        color: #1E293B;
+    }
+}
+
+/* Alpine.js */
+[x-cloak] {
+    display: none !important;
+}

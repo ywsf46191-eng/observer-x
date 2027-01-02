@@ -139,7 +139,7 @@ Then start the app with `php artisan serve`. Queue workers can be started with `
 
 ## Frontend
 
-The frontend scaffold is intentionally unstyled. Layouts live in `resources/views/layouts/`, components belong in `resources/views/components/`, and each SRS screen has a placeholder view. Named GET routes are listed in [`docs/FRONTEND.md`](docs/FRONTEND.md).
+The frontend design from Abdulkarim is in the Laravel view tree. Layouts live in `resources/views/layouts/`, and designed screens cover the dashboard, monitors, incidents, alert channels, and alerts. Auth, workspace, and public status pages are still placeholders. Named GET routes are listed in [`docs/FRONTEND.md`](docs/FRONTEND.md).
 
 ```bash
 npm install
